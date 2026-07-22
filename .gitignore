@@ -1,0 +1,14 @@
+# Arquivos de ambiente virtual 
+venv/
+.venv/
+env/
+
+# Arquivos de variáveis de ambiente
+.env
+
+# Cache do Python (são gerados automaticamente e não precisam ser versionados)
+__pycache__/
+*.py[cod]
+
+# Arquivos da IDE (são gerados automaticamente e não precisam ser versionados)
+.vscode/
