@@ -2,6 +2,9 @@ import sqlite3
 import logging
 from werkzeug.security import generate_password_hash, check_password_hash
 
+# Configuração básica do logger para o backend
+logging.basicConfig(level=logging.ERROR, format='%(asctime)s - %(levelname)s - %(message)s')
+
 DB_PATH = 'database/agenda.db'
 
 # Função para obter a conexão com o banco de dados
@@ -30,19 +33,25 @@ def criar_usuario(username, email, senha):
         )
         conn.commit()
     except sqlite3.IntegrityError as e:
-        # Loga um aviso se o usuário já existir 
-        logging.warning(f"Usuário já existe: {username} ou {email} : {e}")
-        return False
+        # Log de aviso para tentativas de criar usuários com username ou email já existentes
+        logging.warning(f"Tentativa de criar usuário existente ({username}/{email}): {e}")
+        return False  
     finally:
         conn.close()
 
 # Função para buscar um usuário pelo login (username ou email)
 def buscar_usuario_por_login(login):
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    user = cursor.execute(
-        'SELECT * FROM usuarios WHERE username = ? OR email = ?', 
-        (login, login)
-    ).fetchone()
-    conn.close()
-    return user
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        user = cursor.execute(
+            'SELECT * FROM usuarios WHERE username = ? OR email = ?', 
+            (login, login)
+        ).fetchone()
+        conn.close()
+        return user
+    except Exception as e:
+        # Log do erro da busca do usuário no banco de dados
+        logging.error(f"Erro ao buscar usuário no banco de dados: {e}")
+        # Retorna None em caso de erro para evitar que a aplicação quebre
+        return None 
