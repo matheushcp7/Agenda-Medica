@@ -2,7 +2,7 @@
 
 ## Descrição da Solução
 
-A Agenda Médica é uma aplicação web desenvolvida em Python (Flask) para gerenciar e visualizar agendamentos médicos de forma simples e eficiente. O sistema exige autenticação de usuários via banco de dados SQL, consome dados de uma API externa (simulada localmente) e exibe as informações em uma tabela dinâmica com filtros instantâneos. A aplicação é resiliente e possui tratamento de erros e logs para quedas de conexão, credenciais inválidas e dados incompletos.
+A Agenda Médica é uma aplicação web desenvolvida em Python (Flask) para gerenciar e visualizar agendamentos médicos de forma simples e eficiente. O sistema exige autenticação de usuários via banco de dados SQLite, consome dados de uma API externa (simulada localmente) e exibe as informações em uma tabela dinâmica com filtros instantâneos. A aplicação é resiliente e possui tratamento de erros e logs para quedas de conexão, credenciais inválidas e dados incompletos.
 
 ## Tecnologias Utilizadas
 
@@ -12,20 +12,32 @@ A Agenda Médica é uma aplicação web desenvolvida em Python (Flask) para gere
 - Tabela Dinâmica: Tabulator JS
 - Infraestrutura: Docker, Docker Compose
 - Testes: Pytest, Unittest (Mocking)
-- Outros: Requests, Python-dotenv, Logging nativo
+- Outros: Requests, Python-dotenv, Logging
 
 ## Instruções para Executar com Docker
 
 Certifique-se de ter o Docker e o Docker Compose instalados na sua máquina. Caso não tenha, baixe e instale o Docker Desktop (que já inclui o Compose) pelo site oficial: [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
 
-1. Clone o repositório:
+1. Abra o terminal em sua IDE e clone o repositório:
+
+   ```bash
+   # 1. Clone o repositório
    git clone https://github.com/matheushcp7/Agenda-Medica
+
+   # 2. Acesse a pasta do projeto
    cd Agenda-Medica
+
+   ```
+
 2. Crie o arquivo de variáveis de ambiente:
-   Crie um arquivo chamado .env na raiz do projeto. Para gerar uma chave segura, rode o comando abaixo no seu terminal:
+
+   ```bash
+   # Crie um arquivo chamado .env na raiz do projeto. Para gerar uma chave segura, rode o comando abaixo no seu terminal:
    python -c "import secrets; print(secrets.token_hex(16))"
-   Copie o código gerado e insira no arquivo .env da seguinte forma:
-   FLASK_KEY= "Cole o código gerado aqui"
+   #Copie o código gerado e insira no arquivo .env da seguinte forma:
+   FLASK_KEY = "Cole o código gerado aqui"
+   ```
+
 3. Inicie a aplicação e a API simulada:
    No terminal, execute o comando abaixo:
    docker compose up --build
@@ -52,5 +64,5 @@ O banco de dados (SQLite) é criado e populado automaticamente ao iniciar o Dock
 
 - Arquitetura de Contêineres: A aplicação web e a API simulada rodam em serviços separados no Docker Compose. Isso simula um ambiente de microsserviços real e permite testar as regras de resiliência e indisponibilidade.
 - Validação de Dados: Implementei uma validação no backend que descarta agendamentos com campos obrigatórios ausentes, gerando um log de aviso (warning) sem interromper a experiência do usuário.
-- Busca e Ordenação: A delegação do filtro e ordenação para o Tabulator (frontend) reduz o consumo de banda e processamento do servidor, garantindo respostas instantâneas para o usuário.
+- Busca e Ordenação: A filtragem dos dados acontece direto na tela do usuário (no front-end). Com isso, a navegação fica super rápida e a aplicação não precisa ficar consultando o servidor a todo momento.
 - Limitação de Banco de Dados: O projeto utiliza SQLite para simplificar a execução do desafio técnico sem exigir configurações complexas de infraestrutura. Em um cenário real de produção com alta concorrência, a recomendação seria a migração para PostgreSQL ou MySQL.
