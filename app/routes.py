@@ -14,7 +14,7 @@ def index():
     agendamentos = []
     try:
         # Tenta buscar os dados com limite de tempo
-        resposta = requests.get('http://127.0.0.1:5001/agendamentos', timeout=5)
+        resposta = requests.get('http://api:5001/agendamentos', timeout=5)
         resposta.raise_for_status() # Dispara exceção se o status HTTP for de erro (ex: 500)
         
         dados_api = resposta.json()
@@ -33,7 +33,7 @@ def index():
             flash("Nenhum agendamento encontrado no momento.", "warning")
             
     except requests.exceptions.RequestException as e:
-        # Log técnico (API indisponível, timeout, etc)
+        # Log técnico detalhado (API indisponível, timeout, etc)
         logging.error(f"Falha de conexão com a API de agendamentos: {e}")
         # Mensagem pro usuario final (sem detalhes técnicos)
         flash("A agenda está temporariamente indisponível. Tente novamente mais tarde.", "danger")
@@ -45,8 +45,7 @@ def index():
         
     return render_template('index.html', user=session.get('username'), agendamentos=agendamentos)
 
-
-
+# Rotas de autenticação 
 @bp.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':

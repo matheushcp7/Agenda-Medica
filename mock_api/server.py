@@ -45,4 +45,4 @@ def get_agendamentos():
 
 if __name__ == '__main__':
     # Roda na porta 5001 para não dar conflito com a aplicação principal 5000
-    app.run(debug=True, port=5001)
+    app.run(host='0.0.0.0', port=5001, debug=True)

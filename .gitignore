@@ -3,12 +3,17 @@ venv/
 .venv/
 env/
 
-# Arquivos de variáveis de ambiente
-.env
-
-# Cache do Python (são gerados automaticamente e não precisam ser versionados)
+# Arquivos de cache do Python (são criados automaticamente pelo interpretador Python e não precisam ser versionados)
 __pycache__/
 *.py[cod]
 
-# Arquivos da IDE (são gerados automaticamente e não precisam ser versionados)
+# Arquivos de banco de dados SQLite (geralmente usados para desenvolvimento local e não devem ser versionados)
+*.sqlite
+*.sqlite3
+*.db
+
+# Arquivo de variáveis de ambiente (chaves e credenciais)
+.env
+
+# Arquivo do VS Code
 .vscode/

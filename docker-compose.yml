@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  # Serviço 1: A API Simulada (Mock)
+  api:
+    build: .
+    command: python mock_api/server.py
+    ports:
+      - "5001:5001"
+
+  # Serviço 2: A Aplicação Principal (Frontend/Backend)
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    depends_on:
+      - api
